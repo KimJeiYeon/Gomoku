@@ -1,0 +1,280 @@
+:root {
+    --bg-color: #0f172a;
+    --accent-color: #38bdf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --board-color: #d4a373;
+    --board-line: #5a3e2b;
+    --stone-black: #1a1a1a;
+    --stone-white: #f1f5f9;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('bg.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: scale(1.1);
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: scale(1);
+}
+
+/* Intro Screen */
+#intro-screen .content {
+    text-align: center;
+}
+
+.glow-text {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: 0.5rem;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.5), 0 0 40px rgba(56, 189, 248, 0.3);
+    margin-bottom: 10px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
+    letter-spacing: 0.2rem;
+}
+
+.glass-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Game Screen */
+#game-screen {
+    padding: 20px;
+}
+
+.game-header {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 30px;
+    background: var(--glass-bg);
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+}
+
+.player-info.active {
+    opacity: 1;
+}
+
+.player-info .name {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.stone {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+}
+
+.stone.black { background: radial-gradient(circle at 30% 30%, #444, #000); box-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+.stone.white { background: radial-gradient(circle at 30% 30%, #fff, #ccc); box-shadow: 2px 2px 5px rgba(0,0,0,0.3); }
+
+.turn-indicator {
+    font-weight: 800;
+    color: var(--accent-color);
+    font-size: 1.2rem;
+}
+
+#board-container {
+    background: #5a3e2b;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(15, 40px);
+    grid-template-rows: repeat(15, 40px);
+    background-color: var(--board-color);
+    position: relative;
+    border: 2px solid var(--board-line);
+}
+
+.cell {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Grid lines drawing */
+.cell::before, .cell::after {
+    content: '';
+    position: absolute;
+    background-color: var(--board-line);
+}
+
+/* Horizontal line */
+.cell::before {
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+}
+
+/* Vertical line */
+.cell::after {
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+}
+
+/* Hide lines at edges to make it look like a real board */
+.cell.top::after { height: 50%; top: 50%; }
+.cell.bottom::after { height: 50%; top: 0; }
+.cell.left::before { width: 50%; left: 50%; }
+.cell.right::before { width: 50%; left: 0; }
+
+.stone-placed {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    z-index: 10;
+    animation: placeStone 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes placeStone {
+    to { transform: translate(-50%, -50%) scale(1); }
+}
+
+.stone-placed.black { background: radial-gradient(circle at 30% 30%, #444, #000); box-shadow: 2px 4px 8px rgba(0,0,0,0.6); }
+.stone-placed.white { background: radial-gradient(circle at 30% 30%, #fff, #ccc); box-shadow: 2px 4px 8px rgba(0,0,0,0.4); }
+
+.stone-placed.winning {
+    animation: winningPulse 1.5s infinite;
+}
+
+@keyframes winningPulse {
+    0%, 100% { box-shadow: 0 0 10px var(--accent-color), 2px 4px 8px rgba(0,0,0,0.6); }
+    50% { box-shadow: 0 0 25px var(--accent-color), 2px 4px 8px rgba(0,0,0,0.6); }
+}
+
+.game-footer {
+    margin-top: 30px;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-secondary);
+    padding: 10px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.secondary-btn:hover {
+    color: #fff;
+    border-color: var(--text-secondary);
+}
+
+/* Result Screen */
+.result-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+#winner-text {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(to bottom, #fff, #94a3b8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stone.large {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 40px;
+}

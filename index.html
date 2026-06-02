@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Gomoku</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Intro Screen -->
+        <section id="intro-screen" class="screen active">
+            <div class="content">
+                <h1 class="glow-text">GOMOKU</h1>
+                <p class="subtitle">Standard 15x15 Strategic Battle</p>
+                <button id="start-btn" class="glass-btn">GAME START</button>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="player-info user active">
+                    <span class="stone black"></span>
+                    <span class="name">YOU</span>
+                </div>
+                <div class="turn-indicator">VS</div>
+                <div class="player-info pc">
+                    <span class="stone white"></span>
+                    <span class="name">PC</span>
+                </div>
+            </div>
+            <div id="board-container">
+                <div id="board">
+                    <!-- Grid and stones will be injected here via JS -->
+                </div>
+            </div>
+            <div class="game-footer">
+                <button id="reset-btn" class="secondary-btn">RESTART</button>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="result-card">
+                <h2 id="winner-text">YOU WIN!</h2>
+                <div id="winner-stone" class="stone large"></div>
+                <button id="play-again-btn" class="glass-btn">PLAY AGAIN</button>
+            </div>
+        </section>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
